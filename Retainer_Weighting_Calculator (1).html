@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retainer Weighting Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --volt: #00DA8E;
+    --verdant: #3F8F69;
+    --thrive: #275C42;
+    --black-steel: #000C1D;
+    --dark: #232E3C;
+    --nightfall: #464F5C;
+    --shade: #69717B;
+    --coin: #8C939A;
+    --cloud: #AFB4BA;
+    --halo: #D2D6D9;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--halo);
+    background: var(--black-steel);
+    padding: 20px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .header {
+    background: var(--black-steel);
+    border: 1px solid var(--dark);
+    border-bottom: 2px solid var(--volt);
+    border-radius: 8px 8px 0 0;
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  h1 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  h1 .accent { color: var(--volt); }
+  .header .tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--shade);
+    font-weight: 600;
+  }
+  .panel {
+    background: var(--dark);
+    border: 1px solid var(--nightfall);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    padding: 20px;
+  }
+  .split-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--black-steel);
+    border: 1px solid var(--nightfall);
+    border-radius: 7px;
+    margin-bottom: 20px;
+  }
+  .split-control label { font-weight: 600; font-size: 0.9rem; color: var(--halo); }
+  .split-field { display: flex; align-items: center; gap: 7px; }
+  .split-field input {
+    width: 76px;
+    padding: 8px;
+    border: 2px solid var(--volt);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--white);
+    background: rgba(0,218,142,0.08);
+  }
+  .split-field input:focus { outline: none; box-shadow: 0 0 0 3px rgba(0,218,142,0.25); }
+  .split-field span { color: var(--coin); font-weight: 600; }
+  .split-readout { font-size: 0.88rem; color: var(--coin); }
+  .split-readout b { color: var(--verdant); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  thead th {
+    background: var(--black-steel);
+    color: var(--cloud);
+    font-weight: 600;
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid var(--nightfall);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  thead th:first-child { text-align: left; }
+  tbody td {
+    padding: 9px 8px;
+    border: 1px solid var(--nightfall);
+    text-align: center;
+    color: var(--halo);
+  }
+  tbody td:first-child { text-align: left; font-weight: 600; color: var(--white); }
+  tbody input {
+    width: 104px;
+    padding: 7px 9px;
+    border: 2px solid var(--volt);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    text-align: right;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(0,218,142,0.08);
+  }
+  tbody input:focus { outline: none; box-shadow: 0 0 0 3px rgba(0,218,142,0.25); }
+  .val-a { color: var(--volt); font-weight: 700; }
+  .val-b { color: var(--verdant); font-weight: 700; }
+  .pct { color: var(--coin); font-size: 0.8rem; }
+  tfoot td {
+    background: var(--black-steel);
+    font-weight: 700;
+    padding: 11px 8px;
+    border: 1px solid var(--volt);
+    text-align: center;
+    color: var(--white);
+  }
+  tfoot td:first-child { text-align: left; color: var(--volt); letter-spacing: 0.08em; }
+  .legend { display: inline-flex; gap: 18px; margin-top: 14px; font-size: 0.76rem; color: var(--coin); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .dot.a { background: var(--volt); }
+  .dot.b { background: var(--verdant); }
+  .notes {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--nightfall);
+    font-size: 0.8rem;
+    color: var(--coin);
+    line-height: 1.6;
+  }
+  .notes b { color: var(--halo); }
+  @media (max-width: 560px) {
+    tbody input { width: 72px; }
+    thead th { font-size: 0.64rem; padding: 8px 4px; }
+    tbody td, tfoot td { padding: 7px 4px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>Retainer Weighting <span class="accent">Calculator</span></h1>
+    <span class="tag">Wenham Carter</span>
+  </div>
+  <div class="panel">
+
+    <div class="split-control">
+      <label for="splitA">Consultant A split (Delivery)</label>
+      <div class="split-field">
+        <input id="splitA" type="number" min="0" max="100" step="1" value="75">
+        <span>%</span>
+      </div>
+      <div class="split-readout">
+        Consultant B (Client): <b id="splitB">25%</b>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Full Value</th>
+          <th>Consultant A</th>
+          <th>A Split</th>
+          <th>Consultant B</th>
+          <th>B Split</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Upfront</td>
+          <td><input type="number" class="stage" data-i="0" min="0" step="500" value="10000"></td>
+          <td class="val-a" id="a0">–</td>
+          <td class="pct" id="ap0">–</td>
+          <td class="val-b" id="b0">–</td>
+          <td class="pct" id="bp0">–</td>
+        </tr>
+        <tr>
+          <td>Shortlist</td>
+          <td><input type="number" class="stage" data-i="1" min="0" step="500" value="10000"></td>
+          <td class="val-a" id="a1">–</td>
+          <td class="pct" id="ap1">–</td>
+          <td class="val-b" id="b1">–</td>
+          <td class="pct" id="bp1">–</td>
+        </tr>
+        <tr>
+          <td>Closing</td>
+          <td><input type="number" class="stage" data-i="2" min="0" step="500" value="10000"></td>
+          <td class="val-a" id="a2">–</td>
+          <td class="pct" id="ap2">–</td>
+          <td class="val-b" id="b2">–</td>
+          <td class="pct" id="bp2">–</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>TOTAL</td>
+          <td id="totFull">–</td>
+          <td id="totA">–</td>
+          <td id="totAp">–</td>
+          <td id="totB">–</td>
+          <td id="totBp">–</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="legend">
+      <span><span class="dot a"></span>Consultant A — Delivery</span>
+      <span><span class="dot b"></span>Consultant B — Client</span>
+    </div>
+
+    <div class="notes">
+      <b>How it works:</b> Consultant B is paid out first — B's full share is allocated to the earliest stages, and Consultant A picks up whatever remains. Change the split or any stage value and the table recalculates instantly.
+    </div>
+  </div>
+</div>
+
+<script>
+  var gbp = function(n) { return Math.round(n).toLocaleString("en-GB"); };
+  var pct = function(n) { return (n * 100).toFixed(0) + "%"; };
+
+  function calc() {
+    var splitAInput = parseFloat(document.getElementById("splitA").value);
+    if (isNaN(splitAInput)) splitAInput = 0;
+    splitAInput = Math.max(0, Math.min(100, splitAInput));
+    var splitA = splitAInput / 100;
+    var splitB = 1 - splitA;
+    document.getElementById("splitB").textContent = pct(splitB);
+
+    var stages = [];
+    document.querySelectorAll(".stage").forEach(function(inp) {
+      var v = parseFloat(inp.value);
+      stages[parseInt(inp.dataset.i)] = isNaN(v) ? 0 : Math.max(0, v);
+    });
+
+    var totalFull = stages.reduce(function(s, v) { return s + v; }, 0);
+    var bOwed = totalFull * splitB;
+    var bPaid = 0, sumA = 0, sumB = 0;
+
+    for (var i = 0; i < stages.length; i++) {
+      var full = stages[i];
+      var bThis = Math.max(0, Math.min(bOwed - bPaid, full));
+      var aThis = full - bThis;
+      bPaid += bThis; sumA += aThis; sumB += bThis;
+      document.getElementById("a" + i).textContent = gbp(aThis);
+      document.getElementById("b" + i).textContent = gbp(bThis);
+      document.getElementById("ap" + i).textContent = full > 0 ? pct(aThis / full) : "–";
+      document.getElementById("bp" + i).textContent = full > 0 ? pct(bThis / full) : "–";
+    }
+
+    document.getElementById("totFull").textContent = gbp(totalFull);
+    document.getElementById("totA").textContent = gbp(sumA);
+    document.getElementById("totB").textContent = gbp(sumB);
+    document.getElementById("totAp").textContent = totalFull > 0 ? pct(sumA / totalFull) : "–";
+    document.getElementById("totBp").textContent = totalFull > 0 ? pct(sumB / totalFull) : "–";
+  }
+
+  document.querySelectorAll("input").forEach(function(inp) { inp.addEventListener("input", calc); });
+  calc();
+</script>
+</body>
+</html>
